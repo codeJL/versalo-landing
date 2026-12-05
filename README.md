@@ -14,7 +14,8 @@ Landing page for **Versalo** (fictional), a tool that translates Shopify stores 
 ```
 src/
   layouts/Base.astro          <head>: title, description, canonical, Open Graph, dataLayer init
-  pages/index.astro           page composition + page-level styles
+  pages/index.astro           page: hero, languages, benefits, how it works, pricing + form, FAQ, final CTA
+  components/HeroMockup.astro decorative product preview cycling DE/FR/JA (pure CSS, no images/JS)
   components/Benefit.astro    benefit block
   components/PricingCard.astro
   components/SignupForm.astro form markup + validation + dataLayer push
@@ -35,7 +36,7 @@ tests/check.mjs               end-to-end checks (Playwright + local Chrome)
 | `window.dataLayer.push({event: "generate_lead", plan: "starter"})` on success | `SignupForm.astro`, pushed once (guard against double submit) |
 | Title, meta description, OG title/description/image, canonical | `Base.astro`, absolute URLs built from `site` in `astro.config.mjs` |
 | No horizontal scroll at 390 px | fluid grid with `minmax(min(…, 100%), 1fr)`, `overflow-wrap`, `box-sizing` |
-| Mobile PageSpeed ≥ 90 | no web fonts, no images above the fold, CSS inlined, ~14 KB HTML |
+| Mobile PageSpeed ≥ 90 | no web fonts, no images (hero mockup is HTML/CSS), CSS inlined, no framework JS; animation uses opacity only, so CLS = 0 |
 
 ### Note on the form script
 

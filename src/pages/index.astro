@@ -3,6 +3,22 @@ import Base from '../layouts/Base.astro';
 import Benefit from '../components/Benefit.astro';
 import PricingCard from '../components/PricingCard.astro';
 import SignupForm from '../components/SignupForm.astro';
+import HeroMockup from '../components/HeroMockup.astro';
+
+const languages = ['Deutsch', 'Français', 'Español', 'Italiano', 'Português', 'Nederlands', 'Polski', 'Svenska', '日本語', '한국어', '中文', 'Türkçe', 'العربية'];
+
+const steps = [
+  { title: 'Install from the Shopify App Store', text: 'One click to connect. Versalo reads your products, pages and theme – nothing to export.' },
+  { title: 'Pick your languages', text: 'Choose from 30 languages. Versalo translates the whole store in minutes, not weeks.' },
+  { title: 'Go live and sell', text: 'Shoppers get your store in their language automatically, with local URLs Google can index.' },
+];
+
+const faq = [
+  { q: 'Will it slow down my store?', a: 'No. Translations are served with your pages, not loaded by an extra script in the browser.' },
+  { q: 'Can I edit the translations?', a: 'Yes. Every line can be edited in the Versalo editor, and your edits are never overwritten by sync.' },
+  { q: 'What happens after the free trial?', a: 'You choose whether to continue on Starter at $19/month. We don’t ask for a card to start the trial.' },
+  { q: 'Does it work with my theme and apps?', a: 'Versalo works with Shopify themes and translates content from most popular apps, including reviews and product options.' },
+];
 ---
 <Base
   title="Versalo – Translate your Shopify store into 30 languages"
@@ -13,21 +29,40 @@ import SignupForm from '../components/SignupForm.astro';
   <header>
     <div class="wrap nav">
       <a class="logo" href="/"><span aria-hidden="true">V</span>Versalo</a>
-      <a class="btn btn-sm" href="#signup">Start free trial</a>
+      <nav aria-label="Main">
+        <a class="navlink" href="#how">How it works</a>
+        <a class="navlink" href="#pricing">Pricing</a>
+        <a class="btn btn-sm" href="#signup">Start free trial</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For Shopify store owners</p>
+          <h1>Sell in 30 languages by Friday</h1>
+          <p class="lead">
+            Versalo translates your whole Shopify store – products, collections, checkout and emails – into
+            30 languages in one click. Shoppers abroad buy in their own language; you don't touch a line of code.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-lg" href="#signup">Start your 14-day free trial</a>
+            <a class="ghost" href="#how">See how it works →</a>
+          </div>
+          <p class="note">No credit card required · Set up in under 5 minutes</p>
+        </div>
+        <HeroMockup />
+      </div>
+    </div>
+
+    <div class="langs" aria-label="Some of the 30 supported languages">
       <div class="wrap">
-        <p class="eyebrow">For Shopify store owners</p>
-        <h1>Sell in 30 languages by Friday</h1>
-        <p class="lead">
-          Versalo translates your whole Shopify store – products, collections, checkout and emails – into
-          30 languages in one click. Shoppers abroad buy in their own language; you don't touch a line of code.
-        </p>
-        <a class="btn" href="#signup">Start your 14-day free trial</a>
-        <p class="note">No credit card required · Set up in under 5 minutes</p>
+        <ul>
+          {languages.map((l) => <li>{l}</li>)}
+          <li class="plus">+17 more</li>
+        </ul>
       </div>
     </div>
 
@@ -52,11 +87,27 @@ import SignupForm from '../components/SignupForm.astro';
       </div>
     </section>
 
-    <section id="signup" class="alt">
+    <section id="how" class="alt">
+      <div class="wrap">
+        <h2>Live in three steps</h2>
+        <p class="sub">Start on Monday, take your first international order by Friday.</p>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing">
       <div class="wrap">
         <h2>Simple pricing, start free</h2>
         <p class="sub">Try every feature for 14 days. Then less than the cost of one professionally translated product page.</p>
-        <div class="split">
+        <div class="split" id="signup">
           <PricingCard
             plan="Starter"
             price={19}
@@ -75,6 +126,28 @@ import SignupForm from '../components/SignupForm.astro';
         </div>
       </div>
     </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap narrow">
+        <h2>Questions, answered</h2>
+        <div class="faq">
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2>Your next customer doesn't speak English</h2>
+        <p class="sub">Give them a store they can read. Set up in 5 minutes, free for 14 days.</p>
+        <a class="btn btn-lg btn-light" href="#signup">Start free trial</a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -83,8 +156,14 @@ import SignupForm from '../components/SignupForm.astro';
 </Base>
 
 <style>
-  header { border-bottom: 1px solid #eef0f4; }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header {
+    position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eef0f4;
+    background: rgba(255, 255, 255, .92); backdrop-filter: saturate(180%) blur(8px);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  nav { display: flex; align-items: center; gap: 20px; }
+  .navlink { color: #374151; text-decoration: none; font-weight: 500; }
+  .navlink:hover { color: #4338ca; }
   .logo {
     font-weight: 800; font-size: 1.25rem; color: #111827; text-decoration: none;
     display: flex; align-items: center; gap: 8px;
@@ -94,20 +173,77 @@ import SignupForm from '../components/SignupForm.astro';
     border-radius: 7px; background: #4f46e5; color: #fff; font-size: .95rem;
   }
   .btn-sm { padding: 9px 16px; font-size: .95rem; }
-  .hero { padding: 72px 0 56px; background: linear-gradient(180deg, #eef2ff 0%, #fff 100%); text-align: center; }
+  .btn-lg { padding: 16px 26px; font-size: 1.05rem; box-shadow: 0 8px 20px rgba(79, 70, 229, .3); }
+
+  .hero { padding: 64px 0 72px; background: radial-gradient(1200px 500px at 70% 0%, #e0e7ff 0%, #eef2ff 40%, #fff 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
   .eyebrow {
     display: inline-block; font-size: .85rem; font-weight: 700; color: #4338ca;
     background: #e0e7ff; border-radius: 999px; padding: 4px 12px; margin: 0 0 16px;
   }
   h1 {
-    font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 18px;
-    color: #111827; letter-spacing: -.02em;
+    font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.05; margin: 0 0 20px;
+    color: #111827; letter-spacing: -.03em;
   }
-  .lead { font-size: 1.15rem; color: #4b5563; max-width: 640px; margin: 0 auto 28px; }
-  .note { font-size: .9rem; color: #6b7280; margin-top: 12px; }
+  .lead { font-size: 1.15rem; color: #4b5563; margin: 0 0 28px; max-width: 560px; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .ghost { font-weight: 700; text-decoration: none; }
+  .note { font-size: .9rem; color: #6b7280; margin: 14px 0 0; }
+
+  .langs { border-block: 1px solid #eef0f4; background: #fff; }
+  .langs ul {
+    list-style: none; margin: 0; padding: 18px 0; display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 8px 22px; color: #6b7280; font-weight: 600;
+  }
+  .langs .plus { color: #4338ca; }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
   .alt { background: #f9fafb; }
-  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; align-items: start; }
+
+  .steps {
+    list-style: none; padding: 0; margin: 0; display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  .steps li { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 28px; }
+  .steps h3 { margin: 14px 0 6px; font-size: 1.15rem; color: #111827; }
+  .steps p { margin: 0; color: #4b5563; }
+  .num {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+    background: #4f46e5; color: #fff; font-weight: 800;
+  }
+
+  .split {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 32px; align-items: start; scroll-margin-top: 80px;
+  }
+
+  .narrow { max-width: 760px; }
+  .faq { display: grid; gap: 12px; }
+  details { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 0 20px; }
+  summary {
+    cursor: pointer; font-weight: 700; color: #111827; padding: 18px 28px 18px 0;
+    list-style: none; position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.4rem; color: #4f46e5; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 18px; color: #4b5563; }
+
+  .final { background: linear-gradient(135deg, #4338ca, #6d28d9); text-align: center; }
+  .final h2 { color: #fff; }
+  .final .sub { color: #e0e7ff; margin-bottom: 28px; }
+  .btn-light { background: #fff; color: #3730a3; box-shadow: none; }
+  .btn-light:hover { background: #eef2ff; }
+
   footer { border-top: 1px solid #eef0f4; padding: 28px 0; color: #6b7280; font-size: .9rem; text-align: center; }
-  @media (max-width: 480px) { .hero { padding: 48px 0 40px; } }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .lead { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .navlink { display: none; }
+    .hero { padding: 44px 0 48px; }
+  }
 </style>
