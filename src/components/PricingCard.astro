@@ -10,26 +10,34 @@ interface Props {
 const { plan, price, period, tagline, features, ctaHref } = Astro.props;
 ---
 <div class="price">
-  <h3>{plan}</h3>
+  <div class="top">
+    <h3>{plan}</h3>
+    <span class="pill">14-day free trial</span>
+  </div>
   <p class="amount">${price}<small>/{period}</small></p>
-  <p>{tagline}</p>
+  <p class="tagline">{tagline}</p>
   <ul>
-    {features.map((f) => <li>{f}</li>)}
+    {features.map((f) => (
+      <li>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e9f6ef" /><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#0a7a52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        {f}
+      </li>
+    ))}
   </ul>
-  <a class="btn" href={ctaHref}>Choose {plan}</a>
+  <a class="btn btn-ghost" href={ctaHref}>Choose {plan}</a>
 </div>
 
 <style>
-  .price {
-    border: 2px solid #4f46e5; border-radius: 20px; padding: 32px; background: #fff;
-    box-shadow: 0 10px 30px rgba(79, 70, 229, .12);
-  }
-  h3 { margin: 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .06em; color: #4338ca; }
-  .amount { font-size: 3rem; font-weight: 800; color: #111827; margin: 8px 0 4px; line-height: 1; }
-  .amount small { font-size: 1rem; font-weight: 500; color: #6b7280; }
-  ul { list-style: none; padding: 0; margin: 20px 0 24px; }
-  li { padding: 6px 0 6px 28px; position: relative; }
-  li::before { content: "✓"; position: absolute; left: 0; color: #15803d; font-weight: 800; }
+  .price { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h3 { margin: 0; font-size: 1.1rem; font-weight: 650; color: var(--text); }
+  .pill { font-size: .8rem; font-weight: 600; color: var(--green-600); background: var(--green-50); padding: 4px 10px; border-radius: 999px; }
+  .amount { font-size: 4rem; font-weight: 700; line-height: 1; color: var(--text); margin: 22px 0 10px; letter-spacing: -.045em; }
+  .amount small { font-size: 1.05rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .tagline { margin: 0; color: var(--muted); }
+  ul { list-style: none; padding: 24px 0 0; margin: 24px 0 32px; border-top: 1px solid var(--border); display: grid; gap: 12px; flex: 1; align-content: start; }
+  li { display: flex; gap: 12px; align-items: center; color: var(--text-2); }
+  li svg { flex: none; }
   .btn { width: 100%; }
-  @media (max-width: 480px) { .price { padding: 22px; } }
+  @media (max-width: 600px) { .price { padding: 26px 22px; } .amount { font-size: 3.4rem; } }
 </style>

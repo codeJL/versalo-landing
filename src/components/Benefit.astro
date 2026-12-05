@@ -1,23 +1,26 @@
 ---
 interface Props {
-  icon: string;
   title: string;
+  class?: string;
 }
-const { icon, title } = Astro.props;
+const { title, class: className = '' } = Astro.props;
 ---
-<article class="card">
-  <div class="icon" aria-hidden="true">{icon}</div>
-  <h3>{title}</h3>
-  <p><slot /></p>
+<article class:list={['benefit', className]}>
+  <div class="visual" aria-hidden="true"><slot name="visual" /></div>
+  <div class="copy">
+    <h3>{title}</h3>
+    <p><slot /></p>
+  </div>
 </article>
 
 <style>
-  .card { border: 1px solid #e5e7eb; border-radius: 16px; padding: 28px; background: #fff; }
-  .card h3 { margin: 0 0 8px; font-size: 1.2rem; color: #111827; }
-  .card p { margin: 0; color: #4b5563; }
-  .icon {
-    width: 44px; height: 44px; border-radius: 12px; background: #eef2ff;
-    display: grid; place-items: center; margin-bottom: 16px; font-size: 1.4rem;
+  .benefit {
+    display: flex; flex-direction: column; background: var(--surface); border-radius: 20px;
+    overflow: hidden; border: 1px solid var(--border);
   }
-  @media (max-width: 480px) { .card { padding: 22px; } }
+  .visual { flex: 1; min-height: 190px; padding: 28px 28px 0; display: flex; align-items: flex-end; justify-content: center; }
+  .copy { padding: 24px 28px 28px; }
+  h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 650; color: var(--text); letter-spacing: -.02em; line-height: 1.3; }
+  p { margin: 0; color: var(--muted); }
+  @media (max-width: 600px) { .visual { padding: 22px 20px 0; min-height: 0; } .copy { padding: 20px 22px 24px; } }
 </style>

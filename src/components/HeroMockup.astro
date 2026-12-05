@@ -1,90 +1,137 @@
 ---
-// Decorative product preview: the same Shopify product page cycling through
-// languages. Pure HTML/CSS (no images, no JS) so it costs nothing in PageSpeed.
-// Layers are stacked in one grid cell, so the box never changes size (CLS = 0).
+// Decorative hero visual: the Versalo app inside a store admin (languages with
+// translation progress) plus a storefront product card cycling DE/FR/JA.
+// Pure HTML/CSS: no images, no JS. Animations use transform/opacity only (CLS = 0).
+const rows = [
+  { name: 'Deutsch', code: 'DE', status: 'Published', pct: 100 },
+  { name: 'Français', code: 'FR', status: 'Published', pct: 100 },
+  { name: 'Español', code: 'ES', status: 'Translating', pct: 86 },
+  { name: '日本語', code: 'JA', status: 'Translating', pct: 54 },
+  { name: 'Italiano', code: 'IT', status: 'Queued', pct: 8 },
+];
 const langs = [
-  { code: 'DE', path: '/de/products/leinenkleid', title: 'Leinenkleid „Sommer“', price: '49,00 €', cta: 'In den Warenkorb', note: 'Kostenloser Versand ab 60 €' },
-  { code: 'FR', path: '/fr/products/robe-en-lin', title: 'Robe en lin « Été »', price: '49,00 €', cta: 'Ajouter au panier', note: 'Livraison offerte dès 60 €' },
-  { code: 'JA', path: '/ja/products/linen-dress', title: 'リネンサマードレス', price: '¥7,900', cta: 'カートに追加', note: '¥9,000以上で送料無料' },
+  { title: 'Leinenkleid „Sommer“', price: '49,00 €', cta: 'In den Warenkorb', url: '/de/products/leinenkleid' },
+  { title: 'Robe en lin « Été »', price: '49,00 €', cta: 'Ajouter au panier', url: '/fr/products/robe-en-lin' },
+  { title: 'リネンサマードレス', price: '¥7,900', cta: 'カートに追加', url: '/ja/products/linen-dress' },
 ];
 ---
-<div class="mock" aria-hidden="true">
-  <div class="bar">
-    <i></i><i></i><i></i>
-    <div class="url">
-      {langs.map((l, i) => <span class={`layer l${i}`}>yourstore.com{l.path}</span>)}
+<div class="scene" aria-hidden="true">
+  <div class="app">
+    <div class="topbar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="store"><span class="avatar">D</span>Driftwood Linen</span>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="app-name"><span class="app-icon">V</span>Versalo</p>
+          <p class="panel-title">Languages</p>
+        </div>
+        <span class="add">+ Add language</span>
+      </div>
+      <ul class="rows">
+        {rows.map((r) => (
+          <li>
+            <span class="code">{r.code}</span>
+            <span class="name">{r.name}</span>
+            <span class={`badge ${r.status.toLowerCase()}`}>{r.status}</span>
+            <span class="bar"><span style={`--p:${r.pct / 100}`}></span></span>
+            <span class="pct">{r.pct}%</span>
+          </li>
+        ))}
+      </ul>
+      <p class="sync"><span class="live"></span>Auto-sync on · 2 min ago</p>
     </div>
   </div>
-  <div class="tabs">
-    <span>EN</span>
-    {langs.map((l, i) => <span class={`tab t${i}`}>{l.code}</span>)}
-    <span>ES</span>
-    <span class="more">+26</span>
-  </div>
-  <div class="body">
-    <div class="photo"></div>
-    <div class="info">
+
+  <div class="product">
+    <div class="photo">
+      <svg viewBox="0 0 80 100" width="100%" height="100%">
+        <path d="M40 8 v6" stroke="#7c8b82" stroke-width="1.6" fill="none" />
+        <path d="M29 22 q11 -9 22 0" stroke="#7c8b82" stroke-width="1.6" fill="none" />
+        <path d="M31 22 L35 36 L20 90 Q40 95 60 90 L45 36 L49 22 Q40 29 31 22 Z" fill="#9fc3ae" />
+      </svg>
+    </div>
+    <div class="pinfo">
       {langs.map((l, i) => (
         <div class={`layer l${i}`}>
-          <p class="title">{l.title}</p>
-          <p class="mprice">{l.price}</p>
-          <p class="cta">{l.cta}</p>
-          <p class="ship">{l.note}</p>
+          <p class="purl">{l.url}</p>
+          <p class="ptitle">{l.title}</p>
+          <p class="pprice">{l.price}</p>
+          <p class="pcta">{l.cta}</p>
         </div>
       ))}
     </div>
   </div>
-  <p class="badge">✓ Translated by Versalo · synced 2 min ago</p>
 </div>
 
 <style>
-  .mock {
-    background: #fff; border-radius: 18px; border: 1px solid #e0e7ff;
-    box-shadow: 0 24px 60px rgba(49, 46, 129, .18); overflow: hidden; text-align: left;
-    max-width: 440px; width: 100%; margin: 0 auto;
+  .scene { position: relative; padding: 0 0 118px 40px; }
+  .app { background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; font-size: .9rem; }
+  .topbar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #151a17; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #3a423d; }
+  .store { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #d9dfdb; font-size: .78rem; font-weight: 500; }
+  .avatar { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #f2b84b; color: #151a17; font-size: .7rem; font-weight: 700; }
+  .panel { padding: 18px 20px 6px; background: var(--surface); }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+  .app-name { margin: 0 0 2px; display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--muted); font-weight: 500; }
+  .app-icon { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: var(--green); color: #fff; font-size: .6rem; font-weight: 700; }
+  .panel-title { margin: 0; font-size: 1.15rem; font-weight: 650; color: var(--text); letter-spacing: -.02em; }
+  .add { font-size: .78rem; font-weight: 600; background: var(--text); color: #fff; padding: 6px 10px; border-radius: 8px; }
+  .rows { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .rows li {
+    display: grid; grid-template-columns: 34px 1fr auto 90px 38px; align-items: center; gap: 10px;
+    padding: 11px 14px; border-bottom: 1px solid var(--border);
   }
-  .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f5f6fb; border-bottom: 1px solid #eef0f4; }
-  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d4d7e2; flex: none; }
-  .url {
-    display: grid; margin-left: 8px; flex: 1; min-width: 0; background: #fff; border-radius: 6px;
-    padding: 3px 10px; font-size: .75rem; color: #4b5563;
+  .rows li:last-child { border-bottom: 0; }
+  .code { font-size: .7rem; font-weight: 700; color: var(--text-2); background: var(--surface-2); border-radius: 6px; text-align: center; padding: 3px 0; }
+  .name { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { font-size: .7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .published { background: var(--green-50); color: var(--green-600); }
+  .translating { background: #fdf3e1; color: #8a5a06; }
+  .queued { background: var(--surface-2); color: var(--muted); }
+  .bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar span {
+    display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--green);
+    transform-origin: left; transform: scaleX(var(--p)); animation: grow 1.4s cubic-bezier(.2, .7, .2, 1) both;
   }
-  .url span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
-  .tabs span { font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
-  .tabs .more { background: none; }
-  .body { display: grid; grid-template-columns: 42% 1fr; gap: 16px; padding: 16px; }
-  .photo {
-    aspect-ratio: 3 / 4; border-radius: 12px;
-    background:
-      radial-gradient(circle at 50% 30%, #fde68a 0 18%, transparent 19%),
-      linear-gradient(160deg, #fbcfe8, #c7d2fe);
-  }
-  .info { display: grid; align-content: start; }
-  .layer { grid-area: 1 / 1; }
-  .info p { margin: 0; }
-  .title { font-weight: 700; color: #111827; line-height: 1.3; margin-bottom: 6px !important; }
-  .mprice { color: #4338ca; font-weight: 800; font-size: 1.1rem; margin-bottom: 12px !important; }
-  .cta { background: #111827; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: .8rem; font-weight: 700; text-align: center; margin-bottom: 8px !important; }
-  .ship { font-size: .75rem; color: #4b5563; }
-  .badge { margin: 0; padding: 10px 16px; font-size: .8rem; font-weight: 600; color: #15803d; background: #f0fdf4; border-top: 1px solid #dcfce7; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .pct { font-size: .75rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .sync { margin: 0; padding: 12px 2px; justify-content: flex-end; font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: #1fae6c; box-shadow: 0 0 0 3px rgba(31, 174, 108, .18); }
 
-  /* 3-step crossfade, opacity only (composited, no layout work) */
-  .layer { opacity: 0; animation: fade 9s infinite; }
-  .l0 { opacity: 1; animation-delay: 0s; }
+  .product {
+    position: absolute; left: 0; bottom: 0; width: 290px;
+    display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 12px;
+    background: #fff; border-radius: 14px; box-shadow: var(--shadow-lg);
+  }
+  .photo { aspect-ratio: 4 / 5; border-radius: 10px; background: #e4f0e8; padding: 6px; }
+  .pinfo { display: grid; align-content: center; }
+  /* Language switch: visibility steps + small slide (no semi-transparent text, so contrast stays valid) */
+  .layer { grid-area: 1 / 1; visibility: hidden; animation: swap 9s infinite; }
+  .l0 { visibility: visible; }
   .l1 { animation-delay: 3s; }
   .l2 { animation-delay: 6s; }
-  @keyframes fade { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0; } 100% { opacity: 1; } }
-
-  .tab { animation: tab 9s infinite; }
-  .t0 { animation-delay: 0s; }
-  .t1 { animation-delay: 3s; }
-  .t2 { animation-delay: 6s; }
-  @keyframes tab { 0%, 30% { background: #4f46e5; color: #fff; } 36%, 100% { background: #f3f4f6; color: #4b5563; } }
+  @keyframes swap {
+    0% { visibility: visible; transform: translateY(6px); }
+    5% { transform: none; }
+    33.3% { visibility: visible; }
+    33.4%, 100% { visibility: hidden; }
+  }
+  .pinfo p { margin: 0; }
+  .purl { font-size: .68rem; color: var(--muted); margin-bottom: 4px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptitle { font-weight: 650; color: var(--text); line-height: 1.25; font-size: .92rem; margin-bottom: 4px !important; }
+  .pprice { font-size: .85rem; color: var(--text-2); margin-bottom: 8px !important; white-space: nowrap; }
+  .pcta { font-size: .72rem; font-weight: 600; background: var(--text); color: #fff; padding: 6px 8px; border-radius: 7px; text-align: center; }
 
   @media (prefers-reduced-motion: reduce) {
-    .layer, .tab { animation: none; }
-    .l1, .l2 { opacity: 0; }
-    .t0 { background: #4f46e5; color: #fff; }
+    .bar span, .layer { animation: none; }
+    .l1, .l2 { visibility: hidden; }
+  }
+  @media (max-width: 600px) {
+    .scene { padding: 0; }
+    .rows li { grid-template-columns: 30px 1fr auto 44px; gap: 8px; padding: 10px 12px; }
+    .bar { display: none; }
+    .product { position: relative; width: auto; max-width: 320px; margin: 14px auto 0; }
   }
 </style>

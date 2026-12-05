@@ -1,4 +1,6 @@
 ---
+import fontUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+
 interface Props {
   title: string;
   description: string;
@@ -33,8 +35,12 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   <meta property="og:image:alt" content="Versalo – Sell in 30 languages by Friday">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- One variable font file (all weights), preloaded so text paints in it right away -->
+  <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin>
+  <style set:html={`@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(${fontUrl}) format("woff2-variations"), url(${fontUrl}) format("woff2"); }`} />
 
   <!-- dataLayer exists before anything else, ready for GTM -->
   <script is:inline>window.dataLayer = window.dataLayer || [];</script>
@@ -45,42 +51,73 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 </html>
 
 <style is:global>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f5;
+    --surface-2: #f0f1ee;
+    --text: #0d0f0e;
+    --text-2: #3a3f3c;
+    --muted: #5f6662;
+    --border: #e4e6e3;
+    --green: #0a7a52;
+    --green-600: #086645;
+    --green-50: #e9f6ef;
+    --green-100: #d3eedf;
+    --dark: #0d1411;
+    --amber: #c27c0e;
+    --radius: 14px;
+    --shadow-sm: 0 1px 2px rgba(13, 15, 14, .06), 0 0 0 1px rgba(13, 15, 14, .05);
+    --shadow-lg: 0 24px 48px -16px rgba(13, 20, 17, .18), 0 0 0 1px rgba(13, 15, 14, .06);
+    --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #1f2937;
-    background: #fff;
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    color: var(--text-2);
+    background: var(--bg);
     line-height: 1.6;
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
   }
-  a { color: #4338ca; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
   .btn {
-    display: inline-block;
-    background: #4f46e5;
-    color: #fff;
-    border: 0;
-    border-radius: 10px;
-    padding: 14px 22px;
-    font: inherit;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--text); color: #fff;
+    border: 0; border-radius: 10px;
+    padding: 14px 22px; font: inherit; font-size: 1rem; font-weight: 600; letter-spacing: -.005em;
+    text-decoration: none; cursor: pointer; text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .2);
+    transition: background-color .15s, transform .15s;
   }
-  .btn:hover { background: #4338ca; }
-  .btn:focus-visible, input:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-  section { padding: 64px 0; }
+  .btn:hover { background: #26302b; }
+  .btn:active { transform: translateY(1px); }
+  .btn-green { background: var(--green); }
+  .btn-green:hover { background: var(--green-600); }
+  .btn-ghost { background: #fff; color: var(--text); box-shadow: var(--shadow-sm); }
+  .btn-ghost:hover { background: var(--surface); }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--green); outline-offset: 3px;
+  }
+
+  section { padding: 112px 0; }
+  .eyebrow { margin: 0 0 14px; font-size: .9rem; font-weight: 600; color: var(--green); }
   h2 {
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    line-height: 1.2;
-    margin: 0 0 12px;
-    text-align: center;
-    color: #111827;
+    color: var(--text); font-weight: 650; letter-spacing: -.035em;
+    font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0;
   }
-  .sub { text-align: center; color: #4b5563; max-width: 600px; margin: 0 auto 40px; }
+  .sec-head { max-width: 720px; margin: 0 auto 60px; text-align: center; }
+  .sec-head p.sub { margin: 18px auto 0; max-width: 560px; font-size: 1.15rem; color: var(--muted); }
   [hidden] { display: none !important; }
-  @media (max-width: 480px) { section { padding: 48px 0; } }
+  @media (max-width: 600px) {
+    section { padding: 76px 0; }
+    .wrap { padding: 0 20px; }
+    .sec-head { margin-bottom: 40px; }
+  }
 </style>

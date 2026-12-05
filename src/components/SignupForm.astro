@@ -16,33 +16,43 @@
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
       <span class="error" id="email-error" role="alert"></span>
     </div>
-    <button class="btn" type="submit">Start free trial</button>
+    <button class="btn btn-green" type="submit">Start free trial</button>
+    <p class="micro">No credit card · Cancel anytime</p>
   </form>
 
   <div class="success" id="success" role="status" tabindex="-1" hidden>
-    <h3>You're in! 🎉</h3>
+    <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0a7a52" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>You're in!</h3>
     <p>Thanks<span id="success-name"></span>. Check your inbox – we've sent a link to connect your Shopify store.</p>
   </div>
 </div>
 
 <style>
-  form { border: 1px solid #e5e7eb; border-radius: 20px; padding: 32px; background: #fff; }
-  h3 { margin: 0 0 4px; font-size: 1.3rem; color: #111827; }
-  form > p { margin: 0 0 20px; color: #4b5563; }
+  form, .success { background: #fff; border-radius: 20px; padding: 36px; box-shadow: var(--shadow-lg); height: 100%; }
+  h3 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 650; letter-spacing: -.025em; color: var(--text); }
+  form > p { margin: 0 0 26px; color: var(--muted); }
   .field { margin-bottom: 18px; }
-  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: 7px; color: var(--text); }
   input {
-    width: 100%; font: inherit; padding: 12px 14px; border: 1px solid #d1d5db;
-    border-radius: 10px; background: #fff; color: #111827;
+    width: 100%; font: inherit; padding: 13px 14px; border: 1px solid #d3d7d4;
+    border-radius: 10px; background: #fff; color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
   }
-  input[aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
-  .error { display: block; color: #b91c1c; font-size: .9rem; margin-top: 6px; }
+  input:hover { border-color: #b9bfbb; }
+  input:focus-visible { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(10, 122, 82, .15); }
+  input[aria-invalid="true"] { border-color: #c4321c; }
+  input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 4px rgba(196, 50, 28, .14); }
+  .error { display: flex; gap: 6px; align-items: center; color: #b42318; font-size: .88rem; margin-top: 7px; }
+  .error::before { content: "!"; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #b42318; color: #fff; font-size: .65rem; font-weight: 700; flex: none; }
   .error:empty { display: none; }
-  .btn { width: 100%; }
-  .success { border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 20px; padding: 32px; }
-  .success h3 { margin: 0 0 8px; color: #14532d; }
-  .success p { margin: 0; }
-  @media (max-width: 480px) { form, .success { padding: 22px; } }
+  .btn { width: 100%; margin-top: 6px; }
+  .micro { margin: 14px 0 0; text-align: center; font-size: .85rem; color: var(--muted); }
+  .success { display: flex; flex-direction: column; justify-content: center; }
+  .success:focus { outline: none; }
+  .success h3 { margin: 18px 0 8px; }
+  .success p { margin: 0; color: var(--muted); }
+  .success-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--green-50); }
+  @media (max-width: 600px) { form, .success { padding: 26px 22px; } }
 </style>
 
 <!-- is:inline keeps this script byte-for-byte: Vite's minifier would otherwise

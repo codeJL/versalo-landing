@@ -8,15 +8,16 @@ Landing page for **Versalo** (fictional), a tool that translates Shopify stores 
 
 - [Astro](https://astro.build) – static output, zero framework JS shipped
 - Plain CSS (scoped per component, inlined into the HTML via `build.inlineStylesheets: 'always'`)
+- Geist variable font, self-hosted (one 30 KB woff2, preloaded, `font-display: swap`)
 - One small inline script for the signup form
 - Hosted on Vercel
 
 ```
 src/
   layouts/Base.astro          <head>: title, description, canonical, Open Graph, dataLayer init
-  pages/index.astro           page: hero, languages, benefits, how it works, pricing + form, FAQ, final CTA
-  components/HeroMockup.astro decorative product preview cycling DE/FR/JA (pure CSS, no images/JS)
-  components/Benefit.astro    benefit block
+  pages/index.astro           page: hero, social proof, features bento, how it works, comparison, reviews, pricing + form, FAQ, final CTA
+  components/HeroMockup.astro hero visual: app in store admin + storefront card cycling DE/FR/JA (HTML/CSS only)
+  components/Benefit.astro    benefit card with a small product visual
   components/PricingCard.astro
   components/SignupForm.astro form markup + validation + dataLayer push
 public/
@@ -30,13 +31,13 @@ tests/check.mjs               end-to-end checks (Playwright + local Chrome)
 | Requirement | Where / how |
 |---|---|
 | Headline "Sell in 30 languages by Friday" | `<h1>` in `index.astro` |
-| 3 benefit blocks | `<Benefit>` ×3 |
+| 3 benefit blocks | `<Benefit>` ×3 in `#benefits` |
 | Pricing card Starter $19/month | `<PricingCard>` |
 | Name + email form, error next to field, success without reload | `SignupForm.astro` – `novalidate`, custom validation, `preventDefault()`, errors in `<span>` linked via `aria-describedby` |
 | `window.dataLayer.push({event: "generate_lead", plan: "starter"})` on success | `SignupForm.astro`, pushed once (guard against double submit) |
 | Title, meta description, OG title/description/image, canonical | `Base.astro`, absolute URLs built from `site` in `astro.config.mjs` |
 | No horizontal scroll at 390 px | fluid grid with `minmax(min(…, 100%), 1fr)`, `overflow-wrap`, `box-sizing` |
-| Mobile PageSpeed ≥ 90 | no web fonts, no images (hero mockup is HTML/CSS), CSS inlined, no framework JS; animation uses opacity only, so CLS = 0 |
+| Mobile PageSpeed ≥ 90 | no raster images (all visuals are HTML/CSS/inline SVG), one preloaded font file, CSS inlined, no framework JS, animations use transform/visibility only (CLS = 0) |
 
 ### Note on the form script
 
