@@ -1,0 +1,117 @@
+---
+// Client-side only: validates, pushes the GTM event and shows a success
+// message without reloading the page. No backend is part of this task.
+---
+<div>
+  <form id="lead-form" novalidate>
+    <h3>Start your free trial</h3>
+    <p>Starter plan · $19/month after 14 days</p>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+      <span class="error" id="name-error" role="alert"></span>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+      <span class="error" id="email-error" role="alert"></span>
+    </div>
+    <button class="btn" type="submit">Start free trial</button>
+  </form>
+
+  <div class="success" id="success" role="status" tabindex="-1" hidden>
+    <h3>You're in! 🎉</h3>
+    <p>Thanks<span id="success-name"></span>. Check your inbox – we've sent a link to connect your Shopify store.</p>
+  </div>
+</div>
+
+<style>
+  form { border: 1px solid #e5e7eb; border-radius: 20px; padding: 32px; background: #fff; }
+  h3 { margin: 0 0 4px; font-size: 1.3rem; color: #111827; }
+  form > p { margin: 0 0 20px; color: #4b5563; }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input {
+    width: 100%; font: inherit; padding: 12px 14px; border: 1px solid #d1d5db;
+    border-radius: 10px; background: #fff; color: #111827;
+  }
+  input[aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
+  .error { display: block; color: #b91c1c; font-size: .9rem; margin-top: 6px; }
+  .error:empty { display: none; }
+  .btn { width: 100%; }
+  .success { border: 1px solid #86efac; background: #f0fdf4; color: #14532d; border-radius: 20px; padding: 32px; }
+  .success h3 { margin: 0 0 8px; color: #14532d; }
+  .success p { margin: 0; }
+  @media (max-width: 480px) { form, .success { padding: 22px; } }
+</style>
+
+<!-- is:inline keeps this script byte-for-byte: Vite's minifier would otherwise
+     rewrite the dataLayer.push call (quotes/spacing), and the spec requires it exactly. -->
+<script is:inline>
+  (function () {
+    var form = document.getElementById('lead-form');
+    var success = document.getElementById('success');
+    var nameInput = form.elements.namedItem('name');
+    var emailInput = form.elements.namedItem('email');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var sent = false;
+
+    function setError(input, message) {
+      var el = document.getElementById(input.id + '-error');
+      el.textContent = message;
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    // Returns the first invalid field, or null when the form is valid.
+    function validate() {
+      var firstInvalid = null;
+
+      if (!nameInput.value.trim()) {
+        setError(nameInput, 'Please enter your name.');
+        firstInvalid = nameInput;
+      } else {
+        setError(nameInput, '');
+      }
+
+      var email = emailInput.value.trim();
+      if (!email) {
+        setError(emailInput, 'Please enter your email.');
+        firstInvalid = firstInvalid || emailInput;
+      } else if (!EMAIL_RE.test(email)) {
+        setError(emailInput, 'Please enter a valid email, e.g. you@store.com.');
+        firstInvalid = firstInvalid || emailInput;
+      } else {
+        setError(emailInput, '');
+      }
+      return firstInvalid;
+    }
+
+    // Clear a field's error as soon as the user starts fixing it.
+    [nameInput, emailInput].forEach(function (input) {
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') setError(input, '');
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (sent) return; // never fire the conversion twice
+
+      var invalid = validate();
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+
+      sent = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event: "generate_lead", plan: "starter"});
+
+      document.getElementById('success-name').textContent = ', ' + nameInput.value.trim();
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+  })();
+</script>

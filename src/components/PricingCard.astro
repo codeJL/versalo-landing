@@ -1,0 +1,35 @@
+---
+interface Props {
+  plan: string;
+  price: number;
+  period: string;
+  tagline: string;
+  features: string[];
+  ctaHref: string;
+}
+const { plan, price, period, tagline, features, ctaHref } = Astro.props;
+---
+<div class="price">
+  <h3>{plan}</h3>
+  <p class="amount">${price}<small>/{period}</small></p>
+  <p>{tagline}</p>
+  <ul>
+    {features.map((f) => <li>{f}</li>)}
+  </ul>
+  <a class="btn" href={ctaHref}>Choose {plan}</a>
+</div>
+
+<style>
+  .price {
+    border: 2px solid #4f46e5; border-radius: 20px; padding: 32px; background: #fff;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, .12);
+  }
+  h3 { margin: 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .06em; color: #4338ca; }
+  .amount { font-size: 3rem; font-weight: 800; color: #111827; margin: 8px 0 4px; line-height: 1; }
+  .amount small { font-size: 1rem; font-weight: 500; color: #6b7280; }
+  ul { list-style: none; padding: 0; margin: 20px 0 24px; }
+  li { padding: 6px 0 6px 28px; position: relative; }
+  li::before { content: "✓"; position: absolute; left: 0; color: #15803d; font-weight: 800; }
+  .btn { width: 100%; }
+  @media (max-width: 480px) { .price { padding: 22px; } }
+</style>

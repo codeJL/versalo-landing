@@ -1,0 +1,23 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+}
+const { icon, title } = Astro.props;
+---
+<article class="card">
+  <div class="icon" aria-hidden="true">{icon}</div>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</article>
+
+<style>
+  .card { border: 1px solid #e5e7eb; border-radius: 16px; padding: 28px; background: #fff; }
+  .card h3 { margin: 0 0 8px; font-size: 1.2rem; color: #111827; }
+  .card p { margin: 0; color: #4b5563; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px; background: #eef2ff;
+    display: grid; place-items: center; margin-bottom: 16px; font-size: 1.4rem;
+  }
+  @media (max-width: 480px) { .card { padding: 22px; } }
+</style>
